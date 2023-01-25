@@ -3,6 +3,8 @@
 3. Game object size (cm).
 4. NSID (fill in {} values, `name` is object name, `faction` is faction's NSID name).
 
+Prefer JPG image format over PNG for smaller file sizes.
+
 For anything with a "card" type (decks, even single cards): make sure to set the game object size for individual cards and not the deck (top right, "card stack properties"), as well as set NSIDs for individual cards instead of the deck itself.
 
 Learn more about NSIDs on the [NSID wiki page](https://github.com/TI4-Online/TI4-TTPG/wiki/NSID-Namespace).
