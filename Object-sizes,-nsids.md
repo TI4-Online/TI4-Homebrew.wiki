@@ -13,6 +13,7 @@ Learn more about NSIDs on the [NSID wiki page](https://github.com/TI4-Online/TI4
 |Faction sheet|2048 x 1380|19 x 28 x 0.1|`sheet.faction:homebrew.{x}/{faction}`|
 |Faction token (custom format)|512 x 512|Custom object|`token.command:homebrew.{x}/{faction}`|
 ||||`token.control:homebrew.{x}/{faction}`|
+|System tile|1024 x 1024|Custom object|`tile.system:homebrew.{x}/{#}`|
 |Card|500 x 750|4.2 x 6.3 x 0.05|`card.action:homebrew.{x}/{name}`|
 ||||`card.agenda:homebrew.{x}/{name}`|
 ||||`card.alliance:homebrew.{x}/{faction}`|
