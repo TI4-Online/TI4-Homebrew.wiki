@@ -26,11 +26,10 @@ For this faction, we create:
 | kiy-faction-sheet-face | 2048x1380 ||
 | kiy-faction-tokens.jpg | 512x512 ||
 | kiy-home-system-tile.jpg | 1024x1024 ||
-| kiy-leaders-back.jpg | | Each card is 750x500, combined image size varies |
-| kiy-leaders-face.jpg | | Each card is 750x500, combined image size varies |
-| kiy-planets-back.jpg | | Each card is 500x750, combined image size varies |
-| kiy-planets-face.jpg | | Each card is 500x750, combined image size varies |
+| kiy-leaders-back.jpg | 1500x1000 | Each card is 750x500, combined image size varies |
+| kiy-leaders-face.jpg | 1500x1000 | Each card is 750x500, combined image size varies |
+| kiy-planets-back.jpg | 500x750 | Each card is 500x750, combined image size varies |
+| kiy-planets-face.jpg | 500x750 | Each card is 500x750, combined image size varies |
 | kiy-promissory-face.jpg | 500x750 ||
-| kiy-tech-green-back.jpg |  | Each card is 500x750, combined image size varies (generic version available) |
-| kiy-tech-green-face.jpg |  | Each card is 500x750, combined image size varies |
+| kiy-tech-green-face.jpg | 1500x500 | Each card is 750x500, combined image size varies |
 | kiy-token.jpg | 256x256 | (this is a non-standard component) |
