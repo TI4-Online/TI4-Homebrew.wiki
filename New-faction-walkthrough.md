@@ -50,6 +50,8 @@ In the "Card Stack Properties" pane set the Front image, and Back Image Type to 
 
 At the bottom of the "Card" pane, copy the Metadata from the Object Properties window here too.
 
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `sheet.faction:homebrew.<yours>/<short-name> : <template id>,`
+
 #### Faction Tokens
 
 #### Home System Tile
