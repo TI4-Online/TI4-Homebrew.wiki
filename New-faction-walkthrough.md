@@ -33,3 +33,6 @@ For this faction, we create:
 | kiy-promissory-face.jpg | 500x750 ||
 | kiy-tech-green-face.jpg | 1500x500 | Each card is 750x500, combined image size varies |
 | kiy-token.jpg | 256x256 | (this is a non-standard component) |
+
+[<img src="https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-faction-icon.png" height="100">](https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-faction-icon.png)
+<img src="https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-faction-icon.png" height="100">
