@@ -40,6 +40,18 @@ Create a directory under `TI4-Homebrew/assets/Templates/<your name>`, in this ca
 
 Open TTPG, select "Editor" then "TI4 Homebrew (Dev)" from the packages list, and "Edit selected package".
 
+#### Faction Sheet
+
+From the editor click "Create new object" then "Tile / Token".  Select the image "<yours>/<faction sheet back>.jpg".  (Yes, for faction sheets the face and back images are swapped; this was so you see the "face" when looking at objects in the editor before the "flip" option existed.)
+
+In the "Object Properties" pane optionally change the template name (this is what players see when looking through available objects but is not used in-game).  At the bottom, the Metadata tells the TI4 mod this is a faction sheet, fill in `sheet.faction:homebrew.<yours>/<short-name>` (in our case, `sheet.faction:homebrew.king_in_yellow/king_in_yellow`).
+
+In the "Card Stack Properties" pane set the Front image, and Back Image Type to "Separate file" then set that to the <faction sheet face> image.  Set the size to W 28, H 19, T 0.1.  Uncheck "allow stacking".
+
+At the bottom of the "Card" pane, copy the Metadata from the Object Properties window here too.
+
+#### Faction Tokens
+
 #### Home System Tile
 
 From the editor click "Create new object" then "Generic".  Select the model file "tiles/basic.obj".
