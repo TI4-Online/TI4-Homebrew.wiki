@@ -34,3 +34,22 @@ For this faction, we create:
 | kiy-tech-green-face.jpg | 1500x500 | Each card is 750x500 | [<img src="https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-tech-green-face.jpg" height="100">](https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-tech-green-face.jpg) |
 | kiy-token.jpg | 256x256 | Custom component | [<img src="https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-token.jpg" height="100">](https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-token.jpg) |
 
+## TTPG Objects
+
+Create a directory under `TI4-Homebrew/assets/Templates/<your name>`, in this case the final name is `king-in-yellow`.  Also open a text file somewhere to track the template ids for later script injection.
+
+Open TTPG, select "Editor" then "TI4 Homebrew (Dev)" from the packages list, and "Edit selected package".
+
+#### Home System Tile
+
+From the editor click "Create new object" then "Generic".  Select the model file "tiles/basic.obj".
+
+In the "Object Properties" pane optionally change the template name (this is what players see when looking through available objects but is not used in-game).  Set the size to 10.0 x 11.55 x 0.25.  At the bottom, the Metadata tells the TI4 mod this is a system tile, fill in `tile.system:homebrew.<yours>/<#>` (in our case, `tile.system:homebrew.king_in_yellow/998`).
+
+In the "Model" pane, change the texture to point at the system tile image.  System tiles only create one side (notice it is hollow when viewed from below), click "+" to add a second model, again using "tiles/basic.obj" and for the second model set the Texture to "ti4/reverse_homeworld_c.png", set the Rotation X to 180, and Primary Color to 91FB85.
+
+In the "Collider" pane, click "+" and set the Model to "tiles/collider.obj".
+
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `tile.system:homebrew.<yours>/<#> : <template id>,`
+
+If you later spawn the tile manually in game it may have the wrong size.  This is normal, when you unpack the faction or reset the system tiles box it will scale them correctly.
