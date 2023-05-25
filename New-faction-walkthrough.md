@@ -38,7 +38,7 @@ For this faction, we create:
 
 All factions are referenced by a "short name", used internally by the TI4 mod to link various faction components to the faction.  This short name is not displayed during play.  For this example we'll use `king-in-yellow` as the short name, meaning things like the faction sheet, command token, control token, etc must use the **exact** same name to link correctly.
 
-Create a directory under `TI4-Homebrew/assets/Templates/<your name>`, in this case the final name is `king-in-yellow`.  Also open a text file somewhere to track the template ids for later script injection.
+Create a directory under `TI4-Homebrew/assets/Templates/<your name>` where you will create object templates, in this case the final name is `king-in-yellow`.  Also open a text file somewhere to track the template ids for later script injection.
 
 Open TTPG, select "Editor" then "TI4 Homebrew (Dev)" from the packages list, and "Edit selected package".
 
@@ -70,7 +70,9 @@ In the "Model" pane, set the Texture to the token image (containing both command
 
 In the "Collision" pane click "+" and give it the same "tokens/player-command" model for the collider.
 
-Repeat this process for "tokens/player-owner.obj" (should be player-control.obj, but for historic reasons this uses the old name).  Set the metadata to `token.control:homebrew.{x}/{short-name}`
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard. In your template ids file add a line: `token.control:homebrew.<yours>/<short-name> : <template id>`,
+
+Repeat this process for "tokens/player-owner.obj" (should be player-control.obj, but for historic reasons this uses the old name).  Set the metadata (and line in the template ids file) to `token.control:homebrew.{x}/{short-name}`
 
 #### Home System Tile
 
@@ -86,4 +88,78 @@ In the "Collider" pane, click "+" and set the Model to "tiles/collider.obj".
 
 Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `tile.system:homebrew.<yours>/<#> : <template id>,`
 
-If you later spawn the tile manually in game it may have the wrong size.  This is normal, when you unpack the faction or reset the system tiles box it will scale them correctly.
+If you later spawn the system tile manually in game it may have the wrong size.  This is normal, when you unpack the faction or reset the system tiles box it will scale them correctly.
+
+#### Leader Deck
+
+![Screenshot 2023-05-25 at 9 54 08 AM](https://github.com/TI4-Online/TI4-Homebrew/assets/385509/1dffecd5-0632-4a5d-8c6c-d3b1eba07984)
+
+From the editor click "Create new object" then "Card".  Select your leaders-face.jpg image file.
+
+In the "Object Properties" pane optionally change the template name (this is what players see when looking through available objects but is not used in-game).
+
+In the "Card Stack Properties" pane, change the "back image type" to "separate file indexed like front" and the image to leaders-back.jpg.  Change the "Card in Image" value to the number of rows and columns in the cardsheet.  Change the size to 6.3 x 4.2 x 0.05.  Set the "Hidden Type" to "Card Back" (this is how they appear when in a card holder).
+
+Now we set up the individual cards.  Where you see "Card 1/1" click the "++" to create an entry for each card (or "+" multiple times to create one card at a time).  If the cardsheet has blanks you can later remove them by navigating to the blank card and clicking "-".
+
+One card at a time (using the "<" and ">" to move between cards), fill in the name to match the card, and in the metadata one of:
+1. `card.leader.agent.{short-name}:homebrew.{x}/{card-name}`
+1. `card.leader.commander.{short-name}:homebrew.{x}/{card-name}`
+1. `card.leader.hero.{short-name}:homebrew.{x}/{card-name}`
+1. `card.leader.mech.{short-name}:homebrew.{x}/{card-name}`
+
+Our agent is `card.leader.agent.king_in_yellow/homebrew.king_in_yellow/repairer_of_reputations`.  Notice the card name is "script friendly", this internal name is used to associate any unit modifiers or scripted special abilities.  It also allows the in-game card name to change (e.g. for another language) while using the metadata name for scripting.
+
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `card.leader:homebrew.<x>/0 : <template id>,` (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
+
+#### Planets
+
+From the editor click "Create new object" then "Card".  Select your planets-face.jpg image file.
+
+In the "Object Properties" pane optionally change the template name (this is what players see when looking through available objects but is not used in-game).
+
+In the "Card Stack Properties" pane, change the "back image type" to "separate file indexed like front" and the image to planets-back.jpg.  Change the "Card in Image" value to the number of rows and columns in the cardsheet.  Change the size to 4.2 x 6.3 x 0.05.  Set the "Hidden Type" to "Card Back" (this is how they appear when in a card holder).
+
+Now we set up the individual cards.  Where you see "Card 1/1" click the "++" to create an entry for each card (or "+" multiple times to create one card at a time).  If the cardsheet has blanks you can later remove them by navigating to the blank card and clicking "-".
+
+One card at a time (using the "<" and ">" to move between cards), fill in the name to match the card, and in the metadata `card.planet:homebrew.{x}/{card-name}` (in our case, `card.planet:homebrew.king_in_yellow/carcosa`).  It's important the planet name in the metadata matches your system information (see script injection).
+
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `card.planet:homebrew.<x>/0 : <template id>,` (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
+
+#### Promissory Card
+
+From the editor click "Create new object" then "Card".  Select your promissory-face.jpg image file.
+
+In the "Object Properties" pane optionally change the template name (this is what players see when looking through available objects but is not used in-game).
+
+In the "Card Stack Properties" pane, change the "back image type" to "separate file" and the image to "ti4/promissory.back.jpg" (use this image for all cards, from the shared "ti4" set).  Change the "Card in Image" value to the number of rows and columns in the cardsheet.  Change the size to 4.2 x 6.3 x 0.05.  Set the "Hidden Type" to "Card Back" (this is how they appear when in a card holder).
+
+Now we set up the individual cards.  Where you see "Card 1/1" click the "++" to create an entry for each card (or "+" multiple times to create one card at a time).  If the cardsheet has blanks you can later remove them by navigating to the blank card and clicking "-".
+
+One card at a time (using the "<" and ">" to move between cards), fill in the name to match the card, and in the metadata `card.promissory.{short-name}:homebrew.{x}/{card-name}` (in our case, `card.promissory.king_in_yellow:homebrew.king_in_yellow/unspeakable_oath`).
+
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `card.promissory:homebrew.<x>/0 : <template id>,` (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
+
+#### Tech Deck
+
+From the editor click "Create new object" then "Card".  Select your tech-green-face.jpg image file.  (You can place all tech into a single deck with a generic back, or separate decks if you want the back to have the correct color/symbol.  These instructions show per-color.)
+
+In the "Object Properties" pane optionally change the template name (this is what players see when looking through available objects but is not used in-game).
+
+In the "Card Stack Properties" pane, change the "back image type" to "separate file" and the image to "ti4/technology/green.back.jpg" (use this image for all cards, from the shared "ti4" set).  Change the "Card in Image" value to the number of rows and columns in the cardsheet.  Change the size to 6.3 x 4.2 x 0.05.  Set the "Hidden Type" to "Card Back" (this is how they appear when in a card holder).
+
+Now we set up the individual cards.  Where you see "Card 1/1" click the "++" to create an entry for each card (or "+" multiple times to create one card at a time).  If the cardsheet has blanks you can later remove them by navigating to the blank card and clicking "-".
+
+One card at a time (using the "<" and ">" to move between cards), fill in the name to match the card, and in the metadata `card.technology.green.{short-name}:homebrew.{x}/{name}` (in our case, `card.technology.green.king_in_yellow:homebrew.king_in_yellow/leroy_engine` for the first of two cards).
+
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `card.technology:homebrew.<x>/0 : <template id>,` (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
+
+#### Custom Component
+
+This faction has a custom token.  Instructions for custom content most likely mirror one of the sections above.
+
+## Faction Injection (Scripting)
+
+Now that all the components exist, we need to tell the TI4 mod about them so it can unpack the faction, detect the home system, apply unit attributes, etc.
+
+WORK IN PROGRESS
