@@ -191,6 +191,8 @@ This faction has a custom token.  Instructions for custom content most likely mi
 
 Now that all the components exist, we need to tell the TI4 mod about them so it can unpack the faction, detect the home system, apply unit attributes, etc.
 
+We'll go through it, but see the final [inject.js](https://github.com/TI4-Online/TI4-Homebrew/blob/main/src/king-in-yellow/inject.js) for the whole picture.
+
 #### Template IDs
 
 Our inject.js should have all the template ids, in our case:
