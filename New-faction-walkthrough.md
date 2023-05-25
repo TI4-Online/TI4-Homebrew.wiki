@@ -36,11 +36,17 @@ For this faction, we create:
 
 ## TTPG Objects
 
+All factions are referenced by a "short name", used internally by the TI4 mod to link various faction components to the faction.  This short name is not displayed during play.  For this example we'll use `king-in-yellow` as the short name, meaning things like the faction sheet, command token, control token, etc must use the **exact** same name to link correctly.
+
 Create a directory under `TI4-Homebrew/assets/Templates/<your name>`, in this case the final name is `king-in-yellow`.  Also open a text file somewhere to track the template ids for later script injection.
 
 Open TTPG, select "Editor" then "TI4 Homebrew (Dev)" from the packages list, and "Edit selected package".
 
+![Screenshot 2023-05-24 at 10 34 16 AM](https://github.com/TI4-Online/TI4-Homebrew/assets/385509/d3a20687-e7a9-4457-a5fd-db0d26e38fed)
+
 #### Faction Sheet
+
+![Screenshot 2023-05-24 at 5 54 49 PM](https://github.com/TI4-Online/TI4-Homebrew/assets/385509/119bc580-c6a2-45ca-85cf-c1d55ee723e6)
 
 From the editor click "Create new object" then "Tile / Token".  Select the image "<yours>/<faction sheet back>.jpg".  (Yes, for faction sheets the face and back images are swapped; this was so you see the "face" when looking at objects in the editor before the "flip" option existed.)
 
@@ -54,7 +60,21 @@ Finally click the small clipboard icon on the right side of the "Object Properti
 
 #### Faction Tokens
 
+![Screenshot 2023-05-24 at 6 04 06 PM](https://github.com/TI4-Online/TI4-Homebrew/assets/385509/5d3a5fe6-8125-4b13-a56e-e47b3f590fb9)
+
+From the editor click "Create new object" then "Generic".  Select the model file "tokens/player-command.obj".
+
+In the "Object Properties" pane, optionally change the template name, uncheck "snap object" then scroll to the bottom and set the metadata to `token.command:homebrew.{x}/{short-name}` (in our case, `token.command:homebrew.king_in_yellow/king_in_yellow`.
+
+In the "Model" pane, set the Texture to the token image (containing both command and control token images).
+
+In the "Collision" pane click "+" and give it the same "tokens/player-command" model for the collider.
+
+Repeat this process for "tokens/player-owner.obj" (should be player-control.obj, but for historic reasons this uses the old name).  Set the metadata to `token.control:homebrew.{x}/{short-name}`
+
 #### Home System Tile
+
+![Screenshot 2023-05-24 at 10 35 16 AM](https://github.com/TI4-Online/TI4-Homebrew/assets/385509/4a60736d-fa85-401a-8566-fbe31a338b90)
 
 From the editor click "Create new object" then "Generic".  Select the model file "tiles/basic.obj".
 
