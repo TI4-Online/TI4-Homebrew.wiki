@@ -1,3 +1,9 @@
+This document walks through adding a new homebrew faction.  It includes:
+1. setting up the development environment (github, node, yarn).
+1. creating the image assets.
+1. creating the TTPG object templates.
+1. injecting the faction into the TI4 mod.
+
 ## GitHub repository
 
 Clone this repository (various methods).
