@@ -51,6 +51,10 @@ Open TTPG, select "Editor" then "TI4 Homebrew (Dev)" from the packages list, and
 
 ![Screenshot 2023-05-24 at 10 34 16 AM](https://github.com/TI4-Online/TI4-Homebrew/assets/385509/d3a20687-e7a9-4457-a5fd-db0d26e38fed)
 
+For this demo faction, we'll be creating the following object templates:
+
+![Screenshot 2023-05-25 at 11 49 46 AM](https://github.com/TI4-Online/TI4-Homebrew/assets/385509/8ca771e6-680c-4489-b6a9-67166595bdf1)
+
 #### Injection Token
 
 ![Screenshot 2023-05-25 at 10 50 32 AM](https://github.com/TI4-Online/TI4-Homebrew/assets/385509/1be4801a-5036-4dbf-ac51-525761a8325f)
@@ -133,7 +137,7 @@ One card at a time (using the "<" and ">" to move between cards), fill in the na
 1. `card.leader.hero.{short-name}:homebrew.{x}/{card-name}`
 1. `card.leader.mech.{short-name}:homebrew.{x}/{card-name}`
 
-Our agent is `card.leader.agent.king_in_yellow/homebrew.king_in_yellow/repairer_of_reputations`.  Notice the card name is "script friendly", this internal name is used to associate any unit modifiers or scripted special abilities.  It also allows the in-game card name to change (e.g. for another language) while using the metadata name for scripting.
+Our agent is `card.leader.agent.king_in_yellow:homebrew.king_in_yellow/repairer_of_reputations`.  Notice the card name is "script friendly", this internal name is used to associate any unit modifiers or scripted special abilities.  It also allows the in-game card name to change (e.g. for another language) while using the metadata name for scripting.
 
 Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your inject.js add a line: `"card.leader:homebrew.<x>/0" : "<template id>",` between the `nsidToTemplateId` curly braces (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
 
@@ -187,6 +191,8 @@ This faction has a custom token.  Instructions for custom content most likely mi
 
 Now that all the components exist, we need to tell the TI4 mod about them so it can unpack the faction, detect the home system, apply unit attributes, etc.
 
+#### Template IDs
+
 Our inject.js should have all the template ids, in our case:
 ```
 const nsidToTemplateId = {
@@ -200,4 +206,183 @@ const nsidToTemplateId = {
 };
 ```
 
-WORK IN PROGRESS
+Now to add more details.  First, add the following to the top of the file:
+
+`const { world, refPackageId } = require("@tabletop-playground/api");`
+
+#### English names
+
+Next add a new block with the English names of various things (a different set could be registered for a different language):
+
+```
+const localeStrings = {
+  "faction.abbr.king_in_yellow": "Augers",
+  "faction.full.king_in_yellow": "The Augurs Of Ilyxum",
+  "planet.carcosa": "Carcosa",
+  "technology.name.leroy_engine": "Leroy Engine",
+  "technology.name.entropic_escapement": "Entropic Escapement",
+  "unit.flagship.monument_to_the_king": "Monument to the King",
+  "unit.mech.byakhee_monolith": "Byakhee Monolith",
+};
+```
+
+#### Faction
+
+Now the faction information:
+
+```
+const factions = [
+  {
+    faction: "king_in_yellow",
+    abilities: [
+      "song_that_the_hyades_shall_sing",
+      "where_flap_the_tatters_of_the_king",
+      "must_die_unheard_in_lost_carcosa",
+    ],
+    commodities: 4,
+    home: 998,
+    icon: "king-in-yellow/kiy-faction-icon.png",
+    leaders: {
+      agents: ["repairer_of_reputations"],
+      commanders: ["the_lake_of_hali"],
+      heroes: ["act_iii"],
+    },
+    packageId: refPackageId,
+    promissoryNotes: ["unspeakable_oath"],
+    source: "homebrew.king_in_yellow",
+    startingTech: ["self_assembly_routines", "psychoarchaeology"],
+    startingUnits: {
+      carrier: 1,
+      destroyer: 1,
+      dreadnought: 1,
+      fighter: 2,
+      infantry: 3,
+      space_dock: 1,
+    },
+    techs: ["leroy_engine", "entropic_escapement"],
+    units: ["monument_to_the_king", "byakhee_monolith"],
+    unpackExtra: [
+      {
+        tokenNsid: "token:homebrew.king_in_yellow/king_in_yellow",
+      },
+    ],
+  },
+];
+```
+
+It's important that the spellings match the metadata in the various components' object templates.  The icon is the path to the transparent PNG file (note the hyphens instead of underscores, as a convention we use hyphens in directory and file names, but underscores in internal ids).
+
+See [faction.data.js](https://github.com/TI4-Online/TI4-TTPG/blob/main/src/lib/faction/faction.data.js) for the TI4 factions.
+
+#### System tiles, planet cards
+
+```
+const systems = [
+  {
+    tile: 998,
+    source: "homebrew.king_in_yellow",
+    home: true,
+    packageId: refPackageId,
+    img: "king-in-yellow/kiy-home-system-tile.jpg",
+    planets: [{ localeName: "planet.carcosa", resources: 2, influence: 4 }],
+  },
+];
+```
+
+In this case we only add one system, the `[]` list could have multiple entries.
+
+See [system.data.js](https://github.com/TI4-Online/TI4-TTPG/blob/main/src/lib/system/system.data.js) for the TI4 mod systems with many examples of additional system and planet attributes.
+
+#### Technologies
+
+For the technology strategy card to show faction technologies we need to tell the mod about them.
+
+```
+const technologies = [
+  {
+    localeName: "technology.name.leroy_engine",
+    cardNsid:
+      "card.technology.green.king_in_yellow:homebrew.king_in_yellow/leroy_engine",
+    type: "Green",
+    requirements: { Green: 1 },
+    source: "homebrew.king_in_yellow",
+    faction: "king_in_yellow",
+  },
+  {
+    localeName: "technology.name.entropic_escapement",
+    cardNsid:
+      "card.technology.green.king_in_yellow:homebrew.king_in_yellow/entropic_escapement",
+    type: "Green",
+    requirements: { Green: 2 },
+    source: "homebrew.king_in_yellow",
+    faction: "king_in_yellow",
+  },
+];
+```
+
+See [technology.data.js](https://github.com/TI4-Online/TI4-TTPG/blob/main/src/lib/technology/technology.data.js) for the TI4 technologies.
+
+#### Units
+
+We need to inject flagship and mech, plus any other custom faction units.  Unit attributes only need to specify if different from the default values.
+
+```
+const unitAttrs = [
+  {
+    unit: "flagship",
+    upgradeLevel: 1,
+    localeName: "unit.flagship.monument_to_the_king",
+    move: 0,
+    capacity: 0,
+  },
+  {
+    unit: "mech",
+    upgradeLevel: 1,
+    localeName: "unit.mech.byakhee_monolith",
+    triggerNsid:
+      "card.leader.mech.king_in_yellow/homebrew.king_in_yellow/byakhee_monolith",
+    antiFighterBarrage: { dice: 2, hit: 6 },
+    spaceCombat: { dice: 1, hit: 6 },
+  },
+];
+```
+
+See [unit-attrs.data.js](https://github.com/TI4-Online/TI4-TTPG/blob/main/src/lib/unit/unit-attrs.data.js) for the TI4 units.
+
+#### Unit modifiers.
+
+This faction does not have any special unit modifiers, we'll give it an empty list:
+
+```
+const unitModifiers = []
+```
+
+#### Inject the faction
+
+After filling out all the faction data we're ready to tell the TI4 mod about the faction:
+
+```
+world.TI4.homebrew.inject({
+  localeStrings,
+  factions,
+  nsidToTemplateId,
+  systems,
+  technologies,
+  unitAttrs,
+  unitModifiers,
+});
+```
+
+Finally add a line to confirm the script ran:
+
+```
+console.log("loaded king_in_yellow");
+```
+
+Now you're done!  Re-run "yarn refresh" to make sure the script is copied in to the TTPG module, and now when you spawn the "_LOAD" token it will register the faction and components.  (See the main [README](https://github.com/TI4-Online/TI4-Homebrew) for instructions on loading the TI4-Homebrew content on top of the TI4-TTPG module.)
+
+## Troubleshooting
+
+I strongly recommend using a code editor (I use VSCode) that can point out JavaScript syntax errors.
+
+Inside TTPG turn on the script console to see any errors: settings > game > (scroll down) advanced interface settings > enable "Scripting UI in Game".  This will add a new tab to your chat window with script messages.
