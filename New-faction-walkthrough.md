@@ -27,6 +27,7 @@ It's helpful to merge related cards into cardsheets (e.g., join the all leaders'
 For this faction, we create:
 | File name | Image size | Notes | Preview |
 |-|-|-|-|
+| kiy-faction-icon.jpg | 256x256 | JPG without transparency | [<img src="https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-faction-icon.jpg" height="100">](https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-faction-icon.jpg) |
 | kiy-faction-icon.png | 256x256 | PNG with transparency | [<img src="https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-faction-icon.png" height="100">](https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-faction-icon.png) |
 | kiy-faction-sheet-back | 2048x1380 ||[<img src="https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-faction-sheet-back.jpg" height="100">](https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-faction-sheet-back.jpg) |
 | kiy-faction-sheet-face | 2048x1380 || [<img src="https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-faction-sheet-face.jpg" height="100">](https://raw.githubusercontent.com/TI4-Online/TI4-Homebrew/main/assets/Textures/king-in-yellow/kiy-faction-sheet-face.jpg) |
@@ -44,11 +45,29 @@ For this faction, we create:
 
 All factions are referenced by a "short name", used internally by the TI4 mod to link various faction components to the faction.  This short name is not displayed during play.  For this example we'll use `king-in-yellow` as the short name, meaning things like the faction sheet, command token, control token, etc must use the **exact** same name to link correctly.
 
-Create a directory under `TI4-Homebrew/assets/Templates/<your name>` where you will create object templates, in this case the final name is `king-in-yellow`.  Also open a text file somewhere to track the template ids for later script injection.
+Create a directory under `TI4-Homebrew/assets/Templates/<your name>` where you will create object templates, in this case the final name is `king-in-yellow`.
 
 Open TTPG, select "Editor" then "TI4 Homebrew (Dev)" from the packages list, and "Edit selected package".
 
 ![Screenshot 2023-05-24 at 10 34 16 AM](https://github.com/TI4-Online/TI4-Homebrew/assets/385509/d3a20687-e7a9-4457-a5fd-db0d26e38fed)
+
+#### Injection Token
+
+![Screenshot 2023-05-25 at 10 50 32 AM](https://github.com/TI4-Online/TI4-Homebrew/assets/385509/1be4801a-5036-4dbf-ac51-525761a8325f)
+
+First, let's create an object players to spawn in game to register/inject the homebrew faction with the TI4 mod.  Regrettably we don't have a standardized way of doing this so some homebrew does it differently.  These instructions lay out a (hopefully) intuitive way for players to load your content.
+
+First create a file in `TI4-Homebrew/src/<your name>/inject.js`, in this case the final name is `TI4-Homebrew/src/king-in-yellow/inject.js`.  Copy the following into your inject.js script:
+
+`const nsidToTemplateId = {}`
+
+From the editor click "Create new object" then "Generic".  For the model use "ti4/tokens/round-msh.obj".
+
+In the "Object Properties" set the template name to "LOAD <name>", I'm using ".LOAD KING IN YELLOW" (I decided to prefix the name with a dot so this object gets listed first).  Uncheck "snap object".  Set the script to your inject.js file (if the file isn't there, run "yarn refresh" to make sure your dev setup is mirrored to the TTPG mod location).
+
+In the "Model" pane, set the Texture to your faction icon JPG file (make sure to use the opaque JPG and not the transparent PNG).
+
+In the collision pane click "+" and select "ti4/round-col.obj" as the model.
 
 #### Faction Sheet
 
@@ -62,7 +81,7 @@ In the "Card Stack Properties" pane set the Front image, and Back Image Type to 
 
 At the bottom of the "Card" pane, copy the Metadata from the Object Properties window here too.
 
-Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `sheet.faction:homebrew.<yours>/<short-name> : <template id>,`
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your inject.js add a line: `sheet.faction:homebrew.<yours>/<short-name> : <template id>,` between the `nsidToTemplateId` curly braces.
 
 #### Faction Tokens
 
@@ -76,9 +95,9 @@ In the "Model" pane, set the Texture to the token image (containing both command
 
 In the "Collision" pane click "+" and give it the same "tokens/player-command" model for the collider.
 
-Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard. In your template ids file add a line: `token.control:homebrew.<yours>/<short-name> : <template id>`,
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your inject.js add a line: `"token.control:homebrew.<yours>/<short-name>" : "<template id>",` between the `nsidToTemplateId` curly braces.
 
-Repeat this process for "tokens/player-owner.obj" (should be player-control.obj, but for historic reasons this uses the old name).  Set the metadata (and line in the template ids file) to `token.control:homebrew.{x}/{short-name}`
+Repeat this process for "tokens/player-owner.obj" (should be player-control.obj, but for historic reasons this uses the old name).  Set the metadata (and line in inject.js) to `token.control:homebrew.{x}/{short-name}`
 
 #### Home System Tile
 
@@ -92,7 +111,7 @@ In the "Model" pane, change the texture to point at the system tile image.  Syst
 
 In the "Collider" pane, click "+" and set the Model to "tiles/collider.obj".
 
-Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `tile.system:homebrew.<yours>/<#> : <template id>,`
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your inject.js add a line: `"tile.system:homebrew.<yours>/<#>" : "<template id>",` between the `nsidToTemplateId` curly braces.
 
 If you later spawn the system tile manually in game it may have the wrong size.  This is normal, when you unpack the faction or reset the system tiles box it will scale them correctly.
 
@@ -116,7 +135,7 @@ One card at a time (using the "<" and ">" to move between cards), fill in the na
 
 Our agent is `card.leader.agent.king_in_yellow/homebrew.king_in_yellow/repairer_of_reputations`.  Notice the card name is "script friendly", this internal name is used to associate any unit modifiers or scripted special abilities.  It also allows the in-game card name to change (e.g. for another language) while using the metadata name for scripting.
 
-Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `card.leader:homebrew.<x>/0 : <template id>,` (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your inject.js add a line: `"card.leader:homebrew.<x>/0" : "<template id>",` between the `nsidToTemplateId` curly braces (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
 
 #### Planets
 
@@ -130,7 +149,7 @@ Now we set up the individual cards.  Where you see "Card 1/1" click the "++" to 
 
 One card at a time (using the "<" and ">" to move between cards), fill in the name to match the card, and in the metadata `card.planet:homebrew.{x}/{card-name}` (in our case, `card.planet:homebrew.king_in_yellow/carcosa`).  It's important the planet name in the metadata matches your system information (see script injection).
 
-Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `card.planet:homebrew.<x>/0 : <template id>,` (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your inject.js add a line: `"card.planet:homebrew.<x>/0" : "<template id>",` between the `nsidToTemplateId` curly braces (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
 
 #### Promissory Card
 
@@ -144,7 +163,7 @@ Now we set up the individual cards.  Where you see "Card 1/1" click the "++" to 
 
 One card at a time (using the "<" and ">" to move between cards), fill in the name to match the card, and in the metadata `card.promissory.{short-name}:homebrew.{x}/{card-name}` (in our case, `card.promissory.king_in_yellow:homebrew.king_in_yellow/unspeakable_oath`).
 
-Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `card.promissory:homebrew.<x>/0 : <template id>,` (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your inject.js add a line: `"card.promissory:homebrew.<x>/0" : "<template id>",` between the `nsidToTemplateId` curly braces (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
 
 #### Tech Deck
 
@@ -158,7 +177,7 @@ Now we set up the individual cards.  Where you see "Card 1/1" click the "++" to 
 
 One card at a time (using the "<" and ">" to move between cards), fill in the name to match the card, and in the metadata `card.technology.green.{short-name}:homebrew.{x}/{name}` (in our case, `card.technology.green.king_in_yellow:homebrew.king_in_yellow/leroy_engine` for the first of two cards).
 
-Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your template ids file add a line: `card.technology:homebrew.<x>/0 : <template id>,` (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
+Finally click the small clipboard icon on the right side of the "Object Properties" pane, that will copy the template id to your clipboard.  In your inject.js add a line: `"card.technology:homebrew.<x>/0" : "<template id>",` between the `nsidToTemplateId` curly braces (this registers the whole deck, we name it "0" in case the deck is too large and needs to be split into 0, 1, 2, etc).
 
 #### Custom Component
 
@@ -167,5 +186,18 @@ This faction has a custom token.  Instructions for custom content most likely mi
 ## Faction Injection (Scripting)
 
 Now that all the components exist, we need to tell the TI4 mod about them so it can unpack the faction, detect the home system, apply unit attributes, etc.
+
+Our inject.js should have all the template ids, in our case:
+```
+const nsidToTemplateId = {
+  "sheet.faction:homebrew.king_in_yellow/king_in_yellow": "8E8BF90DB842C61F143D3BBC14B742F0",
+  "tile.system:homebrew.king_in_yellow/998": "D7686B45E5440ED86B92F6B4F65BB844",
+  "card.leader:homebrew.king_in_yellow/0": "74973EEE98495943F84800BD41EA9F2F",
+  "card.planet:homebrew.king_in_yellow/0": "3AC074FE1845CD09A1D7D1A8D47623CB",
+  "card.promissory:homebrew.king_in_yellow/0": "49741CA1344FB9FBA48ECBBCC09B0395",
+  "card.technology:homebrew.king_in_yellow/0": "888951E1834B33571ECED1AE9DEEDEBD",
+  "token:homebrew.king_in_yellow/king_in_yellow": "E658619C3F4D9CBD0C5D41BDE57AE2A9",
+};
+```
 
 WORK IN PROGRESS
