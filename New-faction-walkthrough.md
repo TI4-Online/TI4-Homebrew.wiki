@@ -95,7 +95,7 @@ From the editor click "Create new object" then "Generic".  Select the model file
 
 In the "Object Properties" pane, optionally change the template name, uncheck "snap object" then scroll to the bottom and set the metadata to `token.command:homebrew.{x}/{short-name}` (in our case, `token.command:homebrew.king_in_yellow/king_in_yellow`.
 
-In the "Model" pane, set the Texture to the token image (containing both command and control token images).
+In the "Model" pane, set the Texture to the token image (containing both command and control token images), and the "Mask Map" to "ti4/faction_x.png" (this makes it so color tint only affects the border).
 
 In the "Collision" pane click "+" and give it the same "tokens/player-command" model for the collider.
 
@@ -197,6 +197,8 @@ Our inject.js should have all the template ids, in our case:
 ```
 const nsidToTemplateId = {
   "sheet.faction:homebrew.king_in_yellow/king_in_yellow": "8E8BF90DB842C61F143D3BBC14B742F0",
+  "token.command:homebrew.king_in_yellow/king_in_yellow": "7A5A15846E46FAD957FBD994BDD9411B",
+  "token.control:homebrew.king_in_yellow/king_in_yellow": "0C5B538C3E4B2BD163AE18998122FCC2",
   "tile.system:homebrew.king_in_yellow/998": "D7686B45E5440ED86B92F6B4F65BB844",
   "card.leader:homebrew.king_in_yellow/0": "74973EEE98495943F84800BD41EA9F2F",
   "card.planet:homebrew.king_in_yellow/0": "3AC074FE1845CD09A1D7D1A8D47623CB",
@@ -216,8 +218,8 @@ Next add a new block with the English names of various things (a different set c
 
 ```
 const localeStrings = {
-  "faction.abbr.king_in_yellow": "Augers",
-  "faction.full.king_in_yellow": "The Augurs Of Ilyxum",
+  "faction.abbr.king_in_yellow": "King In Yellow",
+  "faction.full.king_in_yellow": "The King In Yellow",
   "planet.carcosa": "Carcosa",
   "technology.name.leroy_engine": "Leroy Engine",
   "technology.name.entropic_escapement": "Entropic Escapement",
@@ -380,6 +382,10 @@ console.log("loaded king_in_yellow");
 ```
 
 Now you're done!  Re-run "yarn refresh" to make sure the script is copied in to the TTPG module, and now when you spawn the "_LOAD" token it will register the faction and components.  (See the main [README](https://github.com/TI4-Online/TI4-Homebrew) for instructions on loading the TI4-Homebrew content on top of the TI4-TTPG module.)
+
+![Screenshot 2023-05-25 at 1 00 58 PM](https://github.com/TI4-Online/TI4-Homebrew/assets/385509/c5357686-113b-4045-8efd-22bcc3e4453b)
+
+![Screenshot 2023-05-25 at 1 20 16 PM](https://github.com/TI4-Online/TI4-Homebrew/assets/385509/8c178a52-d78a-4e65-bdf8-073ee3f1bd9c)
 
 ## Troubleshooting
 
