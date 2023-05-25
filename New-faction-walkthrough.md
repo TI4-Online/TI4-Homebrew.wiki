@@ -86,7 +86,7 @@ Repeat this process for "tokens/player-owner.obj" (should be player-control.obj,
 
 From the editor click "Create new object" then "Generic".  Select the model file "tiles/basic.obj".
 
-In the "Object Properties" pane optionally change the template name (this is what players see when looking through available objects but is not used in-game).  Set the size to 10.0 x 11.55 x 0.25.  At the bottom, the Metadata tells the TI4 mod this is a system tile, fill in `tile.system:homebrew.<yours>/<#>` (in our case, `tile.system:homebrew.king_in_yellow/998`).
+In the "Object Properties" pane optionally change the template name (this is what players see when looking through available objects but is not used in-game).  Set the size to 10.0 x 11.55 x 0.25.  At the bottom, the Metadata tells the TI4 mod this is a system tile, fill in `tile.system:homebrew.<yours>/<#>` (in our case, `tile.system:homebrew.king_in_yellow/998`).  **The <#> must be a number**, in retrospect a generic string with letters would have been easier for homebrew but all the legacy map string tools expect numbers.
 
 In the "Model" pane, change the texture to point at the system tile image.  System tiles only create one side (notice it is hollow when viewed from below), click "+" to add a second model, again using "tiles/basic.obj" and for the second model set the Texture to "ti4/reverse_homeworld_c.png", set the Rotation X to 180, and Primary Color to 91FB85.
 
