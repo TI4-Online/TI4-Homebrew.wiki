@@ -10,11 +10,14 @@ Clone this repository (various methods).
 
 ## Node.js, Yarn
 
-First, install [node.js](https://nodejs.org/en) and [yarn](https://classic.yarnpkg.com/lang/en/docs/install).  If you aren't comfortable with those a web search can find alternative methods to install them.
+This step is optional, if you don't use these you can manually copy files into the TTPG directory (be careful it a mod update can clobber your changes so keep a backup elsewhere!).
+
+Install [node.js](https://nodejs.org/en) and [yarn](https://classic.yarnpkg.com/lang/en/docs/install).  If you aren't comfortable with those a web search can find alternative methods to install them.
 
 From the command line, change to the TI4-Homebrew directory and run:
 * `yarn install`
 * `yarn setup`
+* `yarn refresh`
 * `yarn dev` 
 * (optionally `yarn watch` to keep local changes in sync with TTPG)
 
