@@ -10,7 +10,7 @@ Clone this repository (various methods).
 
 ## Node.js, Yarn
 
-This step is optional, if you don't use these you can manually copy files into the TTPG directory (be careful it a mod update can clobber your changes so keep a backup elsewhere!).
+This step is optional, if you don't use these you can manually copy files into the TTPG directory (be careful, a mod update can clobber your changes so keep a backup elsewhere!).
 
 Install [node.js](https://nodejs.org/en) and [yarn](https://classic.yarnpkg.com/lang/en/docs/install).  If you aren't comfortable with those a web search can find alternative methods to install them.
 
